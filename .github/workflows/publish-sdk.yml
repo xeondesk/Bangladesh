@@ -37,6 +37,9 @@ jobs:
           data_version="$(uv run python -c "from tools.release.version import read_package_version; print(read_package_version('bangladesh-data'))")"
           uv run python -m tools.release.publish --package bangladesh-data --version "$data_version" --directory dist/bangladesh-data
       - run: uv run python -m tools.release.publish --package bangladesh-sdk --version "${GITHUB_REF_NAME#bangladesh-sdk-v}" --directory dist/bangladesh-sdk
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/bangladesh-sdk/
       - name: Generate distribution SBOM
         uses: anchore/sbom-action@v0
         with:
@@ -47,6 +50,3 @@ jobs:
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: "dist/bangladesh-sdk/*"
-      - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          packages-dir: dist/bangladesh-sdk/
